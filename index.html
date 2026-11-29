@@ -106,7 +106,7 @@
 (function(root) {
   "use strict";
   const tasks={source:"核对官方实现",control:"普通智能体对照",contrast:"配对对照",matrix:"三维配置采集",search:"基线搜索比较",method:"方法与消融",diagnosis:"故障诊断",synthesis:"研究分析",validation:"独立验证",validation_search:"验证集比较",redesign:"研究设计",interaction:"交互分析"};
-  const blocks={budget:"预算不足",billing:"计费待核",planner_failure:"Codex 规划失败",execution_failure:"任务执行失败",direction_decision:"等待研究路线决策",resource:"资源不可用",credential:"凭据不可用"};
+  const blocks={budget:"预算不足",billing:"计费待核",planner_failure:"Codex 规划失败",execution_failure:"任务执行失败",evidence_required:"已登记试验耗尽，尚缺支持下一检验的证据",direction_decision:"等待研究路线决策",resource:"资源不可用",credential:"凭据不可用"};
   function age(value,now){const t=Date.parse(value);return Number.isFinite(t)?Math.max(0,(now-t)/1000):null;}
   function fresh(value,now){const t=Date.parse(value);return Number.isFinite(t)&&t<=now+60000&&now-t<=300000;}
   function describe(d,now=Date.now()){
@@ -280,7 +280,7 @@
         const tests={source:"官方提示可依靠公开字段初始化",control:"固定发现任务中至少一题官方通过",contrast:"单一改动使配对整题通过数增加",matrix:"八个配置可评分且两个策略维度均触发",search:"同预算下优于强基线",method:"改进同时优于父方法和强基线",validation:"独立场景支持既有质量和成本结论",validation_search:"冻结策略在新场景维持优势",interaction:"配对交互跨任务一致",synthesis:"证据可区分竞争路线",diagnosis:"能从账本和断点定位阻塞"};
         const conclusions={verified:"实现验收通过",invalid:"实现验证失败",pilot_supported:"本轮探索性结果支持假设",not_supported:"本轮假设未获支持",measured:"实验测量完成",analyzed:"分析已完成",accepted:"验收条件已核实"};
         const goals={normal_control:"普通 agent 对照",usable_agent:"可用的整题成功率",space_validation:"三维交互与触发",method_effect:"方法优势",generalization:"独立泛化"};
-        const blocks={budget:"基础模型剩余预算不足",billing:"请求计费待核",execution_failure:"连续执行失败，检查根因",direction_decision:"需要选择新的研究路线",credential:"服务凭据缺失",resource:"执行资源不可用",planner_failure:"Codex 规划连续失败，已达尝试上限"};
+        const blocks={budget:"基础模型剩余预算不足",billing:"请求计费待核",execution_failure:"连续执行失败，检查根因",evidence_required:"路线审查完成，缺少合格的新假设或独立验证前提",direction_decision:"需要选择新的研究路线",credential:"服务凭据缺失",resource:"执行资源不可用",planner_failure:"Codex 规划连续失败，已达尝试上限"};
         row(section,"未达到的目标",r.unmet.map(x=>goals[x]).join("、") || "全部已验收");
         row(section,"任务",names[r.task] || words["rd_"+r.phase]);
         if(r.closed_rounds) row(section,"已用完重试额度的采集轮次",String(r.closed_rounds)+" · 费用预留保留");
@@ -307,7 +307,7 @@
         if(r.retry_at) row(section,"最早重试",stamp(r.retry_at));
         if(r.blocker) {
           row(section,"阻塞",blocks[r.blocker]);
-          const recovery={direction_decision:"查看最新路线审阅及未达判据。有新证据或可执行路线时，现有调度器会重新规划。",budget:"核对累计账本及尚未采集的费用估计；仍可安排离线研究。",billing:"核对未结算请求与缓存；保留预留并继续独立离线工作。",execution_failure:"核对失败产物、异常类别和代码修订，保留断点后有限恢复。",planner_failure:"核对后台 Codex 认证、路由和最近失败回执。",credential:"恢复既有服务的认证配置。",resource:"核对最近诊断记录中缺少的资源。"};
+          const recovery={evidence_required:"查看最新路线审查中的阴性结果、预算与解除条件；有符合判据的新证据时自动重新规划。",direction_decision:"查看最新路线审阅及未达判据。有新证据或可执行路线时，现有调度器会重新规划。",budget:"核对累计账本及尚未采集的费用估计；仍可安排离线研究。",billing:"核对未结算请求与缓存；保留预留并继续独立离线工作。",execution_failure:"核对失败产物、异常类别和代码修订，保留断点后有限恢复。",planner_failure:"核对后台 Codex 认证、路由和最近失败回执。",credential:"恢复既有服务的认证配置。",resource:"核对最近诊断记录中缺少的资源。"};
           row(section,"恢复动作",recovery[r.blocker]);
         }
         for(const [k,t,live] of [["规划",r.planning_at,r.planning_live],["执行",r.task_at,r.task_live]])
