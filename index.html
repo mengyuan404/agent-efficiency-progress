@@ -111,7 +111,7 @@
   function fresh(value,now){const t=Date.parse(value);return Number.isFinite(t)&&t<=now+60000&&now-t<=300000;}
   function describe(d,now=Date.now()){
     const r=d?.research||{}, call=r.last_call||{};
-    const studies={token_acquisition:"固定美元揭示价格，仅更换选臂器的 Token 目标后能否通过原判据",matched_prefix_score:"用相同动作前缀检验首错停止的官方整题得分",evidence_appraisal:"复核候选过滤，量化八臂对发现任务的区分能力",discovery_pair:"新发现场景中，固定的单因素配对能否区分整题成功",discovery_block:"在两个新发现块补齐剩余配置，检验完整三维空间",currency_front:"费用与 Token 前沿核对",token_readout:"统一 Token 前沿比较",scenario_stability:"发现任务留一分析",structure_prediction:"交互模型留一预测",protocol_replication:"冻结协议配对实验",doc_recovery:"公开文档回查实验"};
+    const studies={develop_policy:"开发并验证发现数据采样规则",evaluate_policy:"冻结规则与强基线、消融同预算比较",token_acquisition:"固定美元揭示价格，仅更换选臂器的 Token 目标后能否通过原判据",matched_prefix_score:"用相同动作前缀检验首错停止的官方整题得分",evidence_appraisal:"复核候选过滤，量化八臂对发现任务的区分能力",discovery_pair:"新发现场景中，固定的单因素配对能否区分整题成功",discovery_block:"在两个新发现块补齐剩余配置，检验完整三维空间",currency_front:"费用与 Token 前沿核对",token_readout:"统一 Token 前沿比较",scenario_stability:"发现任务留一分析",structure_prediction:"交互模型留一预测",protocol_replication:"冻结协议配对实验",doc_recovery:"公开文档回查实验"};
     const task=studies[r.reason]||tasks[r.task]||"研究任务";
     const base={sourceAt:d?.generated_at||null,plannerAt:r.planning_at||null,taskAt:r.task_at||null,
       plannerAge:age(r.planning_at,now),taskAge:age(r.task_at,now),lastCall:call,
@@ -122,6 +122,8 @@
     base.planner=p?"正在调用 Codex":w?"等待当前任务结果（未调用）":"当前未调用";
     base.worker=w?"执行中 · "+task:"当前未运行";
     if((r.planning_live&&!p)||(r.task_live&&!w))return {...base,state:"stale",level:"danger",headline:"后台进程心跳过期，需要核查",detail:"面板数据仍在更新，但科研进程的心跳已超过5分钟或缺失。"};
+    if(r.developer_live && !fresh(r.development_at,now))return {...base,state:"stale",level:"danger",headline:"开发心跳过期",detail:"检查开发回执和任务进程。"};
+    if(w && r.developer_live)return {...base,state:"active",level:"good",live:true,planner:"正在调用 Codex 开发",headline:"Codex 正在实现采样规则",detail:"仅使用已揭示的发现数据；开发产物通过软件验证后进入对照实验。"};
     if(p)return {...base,state:"active",level:"good",live:true,headline:"Codex 正在规划下一步",detail:"当前是真实规划调用；实验与规划分开显示。"};
     if(w)return {...base,state:"active",level:"good",live:true,headline:"研究任务正在执行 · "+task,detail:"Codex 本轮规划已结束，后继任务仍在执行；无需前台对话持续输出。"};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
@@ -245,6 +247,8 @@
       if(d.research?.active_id) row(live,"本轮已结算动作",d.research.active_completed_calls);
       if(d.research?.latest_id) row(live,"最近完成的任务",d.research.latest_id.slice(0,16)+" · "+stamp(d.research.latest_end));
       row(live,"任务心跳",stamp(health.taskAt)+(health.taskAge==null?"":" · 距今 "+Math.floor(health.taskAge)+" 秒"));
+      if(d.research?.channel) row(live,"开发机制",d.research.channel==="paired_disagreement"?"相同任务上的配置分歧":"单个发现任务对前沿的影响");
+      if(d.research?.development_at) row(live,"开发心跳",stamp(d.research.development_at));
       row(live,"规划心跳",stamp(health.plannerAt)+(health.plannerAge==null?"":" · 距今 "+Math.floor(health.plannerAge)+" 秒"));
       row(live,"已评分新版单元",d.research?.cells_done);
       row(live,"累计请求记录",d.trajectory_counts?.calls);
@@ -275,7 +279,7 @@
       if (d.research) {
         const r=d.research, section=sec(root,"目标驱动的研发");
         const names={source:"核实官方普通 agent 与提示来源",control:"普通 agent 整题对照",contrast:"单因素配对对照",matrix:"三维空间配对采集",search:"同预算强基线重放",method:"改进候选方法与消融",synthesis:"评估路线与证据缺口",diagnosis:"故障与部分结果分析",validation:"新场景独立验证",validation_search:"冻结方法外部检验",redesign:"替代研究假设",interaction:"配对交互分析"};
-        const studies={token_acquisition:"固定美元揭示价格，仅更换选臂器的 Token 目标后能否通过原判据",matched_prefix_score:"用相同动作前缀检验首错停止的官方整题得分",evidence_appraisal:"复核候选过滤，量化八臂对发现任务的区分能力",discovery_pair:"新发现场景中，固定的单因素配对能否区分整题成功",discovery_block:"在两个新发现块补齐剩余配置，检验完整三维空间",structure_prediction:"按发现任务留一预测时，主效应模型在至少六折及总体上的 Brier 损失低于含两两交互的模型",doc_recovery:"发生 API 名称或参数错误后，回查一条先前取得的公开文档能提高配对整题成功数","currency_front": "相同已揭示单元下，费用与 Token 定义在 75% 预算时至少有 3/5 个种子产生不同前沿", "token_readout": "固定所有采集顺序，统一 Token 前沿读出后原方法是否达到预登记的严格判据", "scenario_stability": "逐一留出发现任务，至少 4/8 次会改变完整部署前沿", "protocol_replication": "相同发现任务和八臂配置上，冻结的登录提示提高整题成功数"};
+        const studies={develop_policy:"开发并验证发现数据采样规则",evaluate_policy:"冻结规则与强基线、消融同预算比较",token_acquisition:"固定美元揭示价格，仅更换选臂器的 Token 目标后能否通过原判据",matched_prefix_score:"用相同动作前缀检验首错停止的官方整题得分",evidence_appraisal:"复核候选过滤，量化八臂对发现任务的区分能力",discovery_pair:"新发现场景中，固定的单因素配对能否区分整题成功",discovery_block:"在两个新发现块补齐剩余配置，检验完整三维空间",structure_prediction:"按发现任务留一预测时，主效应模型在至少六折及总体上的 Brier 损失低于含两两交互的模型",doc_recovery:"发生 API 名称或参数错误后，回查一条先前取得的公开文档能提高配对整题成功数","currency_front": "相同已揭示单元下，费用与 Token 定义在 75% 预算时至少有 3/5 个种子产生不同前沿", "token_readout": "固定所有采集顺序，统一 Token 前沿读出后原方法是否达到预登记的严格判据", "scenario_stability": "逐一留出发现任务，至少 4/8 次会改变完整部署前沿", "protocol_replication": "相同发现任务和八臂配置上，冻结的登录提示提高整题成功数"};
         const why={...studies,source_integrity:"参考解使用特权信息",low_success:"历史普通模型整题成功稀少",independent_control:"检验其他模型或场景是否复现",matched_model:"原模型整题全零，已有单因素实测；固定任务与普通协议，更换基础模型",quality_signal:"质量出现区分且干预触发",space_trigger:"检验信息与执行干预的实际触发",candidate_uncertainty:"结构共享的优势尚不确定",transfer_uncertainty:"跨任务可重复性不足",resource_review:"核对阻塞与剩余证据",direction_review:"现有证据不足以支持继续同类试验，评估替代路线",normal_quality_uncertain:"普通执行质量仍不确定",observed_unfence:"单段代码围栏",observed_output:"输出达到长度限制",observed_docs:"文档或参数调用错误",observed_auth:"应用鉴权错误",observed_completion:"提交与评分不符",observed_stop:"错误后继续执行",fresh_evidence:"需要未参与开发的独立场景",method_replication:"检验冻结方法的复现性",interaction_precision:"估计三维配对交互"};
         const tests={source:"官方提示可依靠公开字段初始化",control:"固定发现任务中至少一题官方通过",contrast:"单一改动使配对整题通过数增加",matrix:"八个配置可评分且两个策略维度均触发",search:"同预算下优于强基线",method:"改进同时优于父方法和强基线",validation:"独立场景支持既有质量和成本结论",validation_search:"冻结策略在新场景维持优势",interaction:"配对交互跨任务一致",synthesis:"证据可区分竞争路线",diagnosis:"能从账本和断点定位阻塞"};
         const conclusions={verified:"实现验收通过",invalid:"实现验证失败",pilot_supported:"本轮探索性结果支持假设",not_supported:"本轮假设未获支持",measured:"实验测量完成",analyzed:"分析已完成",accepted:"验收条件已核实"};
