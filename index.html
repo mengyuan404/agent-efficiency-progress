@@ -126,6 +126,7 @@
     if(w && r.developer_live)return {...base,state:"active",level:"good",live:true,planner:"正在调用 Codex 开发",headline:"Codex 正在实现采样规则",detail:"仅使用已揭示的发现数据；开发产物通过软件验证后进入对照实验。"};
     if(p)return {...base,state:"active",level:"good",live:true,headline:"Codex 正在规划下一步",detail:"当前是真实规划调用；实验与规划分开显示。"};
     if(w)return {...base,state:"active",level:"good",live:true,headline:"研究任务正在执行 · "+task,detail:"Codex 本轮规划已结束，后继任务仍在执行；无需前台对话持续输出。"};
+    if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="schedule_ceiling")return {...base,state:"blocked",level:"danger",headline:"含父方法的五种日程无法全部严格胜出",detail:"保留原判据。新发现协议或有新证据的开发任务登记后，调度器会检查条件并接续。"};
     if(r.blocker)return {...base,state:"blocked",level:"danger",headline:"后台已暂停 · "+(blocks[r.blocker]||"存在阻塞"),detail:"Codex与任务当前均未运行。需解除阻塞后再接续，不能视为正在研发。"};
