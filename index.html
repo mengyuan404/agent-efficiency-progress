@@ -127,6 +127,7 @@
     if(p)return {...base,state:"active",level:"good",live:true,headline:"Codex 正在规划下一步",detail:"当前是真实规划调用；实验与规划分开显示。"};
     if(w)return {...base,state:"active",level:"good",live:true,headline:"研究任务正在执行 · "+task,detail:"Codex 本轮规划已结束，后继任务仍在执行；无需前台对话持续输出。"};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
+    if(r.blocker==="evidence_required" && r.evidence_gap==="schedule_ceiling")return {...base,state:"blocked",level:"danger",headline:"含父方法的五种日程无法全部严格胜出",detail:"保留原判据。新发现协议或有新证据的开发任务登记后，调度器会检查条件并接续。"};
     if(r.blocker)return {...base,state:"blocked",level:"danger",headline:"后台已暂停 · "+(blocks[r.blocker]||"存在阻塞"),detail:"Codex与任务当前均未运行。需解除阻塞后再接续，不能视为正在研发。"};
     if(call.outcome==="failed")return {...base,state:"stopped",level:"danger",headline:"Codex 最近调用失败，当前没有运行任务",detail:"查看最近调用结果与服务器回执，保留失败次数及断点。"};
     const times=[r.task_at,r.planning_at,call.ended].map(x=>Date.parse(x)).filter(Number.isFinite);
@@ -250,6 +251,7 @@
       if(d.research?.channel) row(live,"开发机制",d.research.channel==="paired_disagreement"?"相同任务上的配置分歧":"单个发现任务对前沿的影响");
       if(d.research?.development_at) row(live,"开发心跳",stamp(d.research.development_at));
       row(live,"规划心跳",stamp(health.plannerAt)+(health.plannerAge==null?"":" · 距今 "+Math.floor(health.plannerAge)+" 秒"));
+      row(live,"预算来源时间",stamp(d.generated_at));
       row(live,"已评分新版单元",d.research?.cells_done);
       row(live,"累计请求记录",d.trajectory_counts?.calls);
       row(live,"服务器摘要时间",stamp(health.sourceAt));
