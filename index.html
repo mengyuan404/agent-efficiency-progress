@@ -305,7 +305,12 @@
         }
         if (r.hypothesis) row(section,r.task?"当前检验条件":"最近检验条件",studies[r.reason] || (r.reason==="matched_model"?"只更换基础模型后，同任务整题通过数增加":r.hypothesis==="contrast" && r.reason==="observed_stop"?"允许错误后继续执行能提高配对整题通过数":tests[r.hypothesis]));
         if (r.reason && !studies[r.reason]) row(section,"依据",why[r.reason]+(r.trigger===null?"":" · "+r.trigger+" 次"));
-        if (r.latest) row(section,"最近产物",names[r.latest]+" · "+conclusions[r.outcome]);
+        if (r.latest) row(section,"最近产物",(studies[r.latest_reason] || names[r.latest])+" · "+conclusions[r.outcome]);
+        if (r.checkpoint) {
+          const c=r.checkpoint;
+          row(section,c.group ? "发现组 "+c.group+" 官方评分" : "登记对照官方评分",c.scored+"/"+c.planned+" 个配置已评分，"+c.passed+" 个整题成功");
+          row(section,"本任务完整评分后",c.next_if_complete==="transfer_block" ? "规划下一冻结场景的八配置评测" : studies[c.next_if_complete]);
+        }
         row(section,"最近模型实验 · 整题成功",r.success+" / "+r.n);
         row(section,"方法有效性",r.method_supported?"已获对照支持":"尚未获得足够支持");
         row(section,"已评分新轨迹 / 已审查轮次",r.cells_done+" / "+r.rounds);
