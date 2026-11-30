@@ -129,7 +129,8 @@
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="schedule_ceiling")return {...base,state:"blocked",level:"danger",headline:"含父方法的五种日程无法全部严格胜出",detail:"保留原判据。新发现协议或有新证据的开发任务登记后，调度器会检查条件并接续。"};
-    if(r.blocker==="planner_failure")return {...base,state:"blocked",level:"danger",headline:"Codex 规划失败，后继任务未启动",detail:"最近规划结束于 "+(call.ended||"时间未知")+"，尝试 "+r.attempts+"/"+r.limit+"。核对失败回执；修复后为冻结任务登记一次关联恢复。"};
+    const failures={workspace_route:"工作区路由发现失败",authentication:"认证失败",network:"请求连接失败",timeout:"调用超时",response_schema:"输出未通过校验",cli_missing:"找不到 CLI",cli_exit:"CLI 异常退出"};
+    if(r.blocker==="planner_failure")return {...base,state:"blocked",level:"danger",headline:"Codex 规划失败，后继任务未启动",detail:(failures[r.planner_error]||"规划调用失败")+" · 最近规划结束于 "+(call.ended||"时间未知")+"，尝试 "+r.attempts+"/"+r.limit+"。核对失败回执；修复后为冻结任务登记一次关联恢复。"};
     if(r.blocker)return {...base,state:"blocked",level:"danger",headline:"后台已暂停 · "+(blocks[r.blocker]||"存在阻塞"),detail:"Codex与任务当前均未运行。需解除阻塞后再接续，不能视为正在研发。"};
     if(call.outcome==="failed")return {...base,state:"stopped",level:"danger",headline:"Codex 最近调用失败，当前没有运行任务",detail:"查看最近调用结果与服务器回执，保留失败次数及断点。"};
     const times=[r.task_at,r.planning_at,call.ended].map(x=>Date.parse(x)).filter(Number.isFinite);
@@ -258,6 +259,10 @@
       if(d.research?.channel) row(live,"开发机制",d.research.channel==="paired_disagreement"?"相同任务上的配置分歧":"单个发现任务对前沿的影响");
       if(d.research?.development_at) row(live,"开发心跳",stamp(d.research.development_at));
       row(live,"规划心跳",stamp(health.plannerAt)+(health.plannerAge==null?"":" · 距今 "+Math.floor(health.plannerAge)+" 秒"));
+      if(d.research?.archive_delivery){
+        row(live,"仓库摘要的科研来源",stamp(d.research.archive_delivery.research_source_at));
+        row(live,"仓库发布确认",stamp(d.research.archive_delivery.confirmed_at));
+      }
       row(live,"预算来源时间",stamp(d.generated_at));
       row(live,"已评分新版单元",d.research?.cells_done);
       row(live,"累计请求记录",d.trajectory_counts?.calls);
