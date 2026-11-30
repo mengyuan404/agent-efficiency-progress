@@ -243,6 +243,11 @@
       live.setAttribute("aria-live","polite");
       ui("p",health.headline,live,"health-headline");
       ui("p",health.detail,live);
+      if(d.stage1_report){
+        const x=d.stage1_report, phases={audit:"核对输入",render:"生成报告",verify:"复核结果",complete:"已交付",failed:"生成中断"};
+        row(live,"第一阶段报告补全",phases[x.stage]+" · 来源 "+stamp(x.updated));
+        row(live,"报告离线进程",x.live && !old(x.heartbeat) && !old(d.generated_at) ? "执行中 · "+stamp(x.heartbeat) : "无已核实的活跃进程");
+      }
       row(live,"Codex 进程",health.planner);
       row(live,"后继任务进程",health.worker);
       if(d.research?.active_id) row(live,"当前任务 ID",d.research.active_id.slice(0,16));
