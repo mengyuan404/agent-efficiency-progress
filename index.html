@@ -128,6 +128,8 @@
     if(w)return {...base,state:"active",level:"good",live:true,headline:"研究任务正在执行 · "+task,detail:"Codex 本轮规划已结束，后继任务仍在执行；无需前台对话持续输出。"};
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
+    if(r.blocker==="evidence_required" && r.evidence_gap==="readout_rejected")return {...base,state:"blocked",level:"warn",headline:"配对成功率读出未达冻结判据",detail:"本版检验已停止。保留全部种子和失败结果，新的读出机制需有不同于本次配对校正的发现证据。"};
+    if(r.blocker==="evidence_required" && r.evidence_gap==="readout_supported")return {...base,state:"blocked",level:"warn",headline:"配对读出已完成探索性检验",detail:"复现需要另行登记未使用的发现场景和共同评测预算。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="diagnosis_complete")return {...base,state:"blocked",level:"warn",headline:"归因检验按登记规则停止",detail:"查看最新研究回执。下一项可部署修正需要有依据的、只使用已揭示信息的预测规则和单独冻结的发现数据检验。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="diagnosis_software")return {...base,state:"blocked",level:"danger",headline:"归因开发任务未通过软件验证",detail:"保留失败计数与回执，需核验修复后登记关联版本。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="schedule_ceiling")return {...base,state:"blocked",level:"danger",headline:"含父方法的五种日程无法全部严格胜出",detail:"保留原判据。新发现协议或有新证据的开发任务登记后，调度器会检查条件并接续。"};
