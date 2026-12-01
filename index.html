@@ -121,6 +121,7 @@
     const w=!!r.task_live&&fresh(r.task_at,now);
     base.planner=p?"正在调用 Codex":w?"等待当前任务结果（未调用）":"当前未调用";
     base.worker=w?"执行中 · "+task:"当前未运行";
+    if(r.verified_worker_pid && r.task_live && !w && fresh(r.last_settled_at,now))return {...base,state:"stale",level:"warn",headline:"实验进程仍在结算请求，租约心跳已过期",worker:"已核对进程及实验锁",detail:"PID "+r.verified_worker_pid+" · 最近请求结算 "+r.last_settled_at+" · 租约心跳 "+r.task_at};
     if((r.planning_live&&!p)||(r.task_live&&!w))return {...base,state:"stale",level:"danger",headline:"后台进程心跳过期，需要核查",detail:"面板数据仍在更新，但科研进程的心跳已超过5分钟或缺失。"};
     if(r.developer_live && !fresh(r.development_at,now))return {...base,state:"stale",level:"danger",headline:"开发心跳过期",detail:"检查开发回执和任务进程。"};
     if(w && r.developer_live)return {...base,state:"active",level:"good",live:true,planner:"正在调用 Codex 开发",headline:r.reason==="build_frontier_diagnosis"?"Codex 正在实现离线目标归因程序":"Codex 正在实现采样规则",detail:"仅使用已揭示的发现数据；开发产物通过软件验证后进入对照实验。"};
@@ -268,6 +269,7 @@
         row(live,"仓库发布确认",stamp(d.research.archive_delivery.confirmed_at));
       }
       row(live,"预算来源时间",stamp(d.generated_at));
+      if(d.research?.verified_worker_pid)row(live,"实验锁持有进程 / 最近结算",String(d.research.verified_worker_pid)+" · "+stamp(d.research.last_settled_at));
       row(live,"已评分新版单元",d.research?.cells_done);
       row(live,"累计请求记录",d.trajectory_counts?.calls);
       row(live,"服务器摘要时间",stamp(health.sourceAt));
