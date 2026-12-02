@@ -129,6 +129,7 @@
     if(w)return {...base,state:"active",level:"good",live:true,headline:"研究任务正在执行 · "+task,detail:"Codex 本轮规划已结束，后继任务仍在执行；无需前台对话持续输出。"};
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
+    if(r.blocker==="evidence_required" && r.evidence_gap==="request_coverage_closed")return {...base,state:"blocked",level:"warn",headline:"同题业务操作覆盖对照已结束",detail:"后续因果试验需要在提交前可用的操作选择规则、误报对照及单独登记的配对任务。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="answer_support_closed")return {...base,state:"blocked",level:"warn",headline:"提交答案与可见读取的对照已结束",detail:"两套发现任务已按登记口径评估。最新研究回执记录覆盖率、结果和下一项任务所需证据。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="readout_rejected")return {...base,state:"blocked",level:"warn",headline:"配对成功率读出未达冻结判据",detail:"本版检验已停止。保留全部种子和失败结果，新的读出机制需有不同于本次配对校正的发现证据。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="readout_supported")return {...base,state:"blocked",level:"warn",headline:"配对读出已完成探索性检验",detail:"复现需要另行登记未使用的发现场景和共同评测预算。"};
