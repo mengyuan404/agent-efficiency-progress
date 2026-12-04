@@ -129,6 +129,7 @@
     if(w)return {...base,state:"active",level:"good",live:true,headline:"研究任务正在执行 · "+task,detail:"Codex 本轮规划已结束，后继任务仍在执行；无需前台对话持续输出。"};
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
+    if(r.blocker==="evidence_required" && r.evidence_gap==="p4_archive_closed")return {...base,state:"blocked",level:"warn",headline:"队列检查的归档核验已结束",detail:"查看独立任务数、弃权和误报漏报。新的实测须先满足冻结的跨场景证据条件。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="p4_diagnosis_closed")return {...base,state:"blocked",level:"warn",headline:"P4 离线诊断已结束",detail:"两次运行的对象范围与写入结果已核实。下一项核验需另有符合登记条件的发现轨迹。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="pool_transport_closed")return {...base,state:"blocked",level:"warn",headline:"八配置评估已封存 · HTTP 429 重发额度用尽",detail:"保留已评分单元与全部费用预留。可核对提供方用量并查阅缺失值上下界，本轮不再采集。"};
     if(r.blocker==="evidence_required" && r.evidence_gap==="pool_qualification_closed")return {...base,state:"blocked",level:"warn",headline:"八配置资格评估已关闭",detail:"查看共同任务的官方评分、重复波动和费用前沿，后续研究须另行登记。"};
