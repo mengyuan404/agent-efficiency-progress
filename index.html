@@ -130,6 +130,7 @@
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
     if(r.evidence_gap==="within_search_partial")return {...base,state:"blocked",level:"warn",headline:"冻结批次已停止，矩阵不完整",detail:"查看费用、传输回执与缺格。此批结束，保留未揭示单元。"};
+    if(r.evidence_gap==="independent_demand_unassigned")return {...base,state:"blocked",level:"warn",headline:"独立需求验证等待场景分配",detail:"协议已冻结。上次资格核对 "+r.eligibility_checked_at+"，入组 0/4 个生成器。需补充获准且与开发隔离的身份清单。"};
     if(r.evidence_gap==="joint_demands_complete")return {...base,state:"blocked",level:"warn",headline:"联合部署约束评估已完成",detail:"查看逐预算选配、实际违规与无解需求。独立验证需要新的合格数据及冻结的部署需求。"};
     if(r.evidence_gap==="shrink_comparison_complete")return {...base,state:"blocked",level:"warn",headline:"交互收缩候选筛选已结束",detail:"查阅四个场景、五个共享日程的比较与停止判定。"};
     if(r.evidence_gap==="prefix_diagnosis_complete")return {...base,state:"blocked",level:"warn",headline:"逐步搜索机制诊断已完成",detail:"查看已揭示前缀的预测、返回集合误差与候选筛选回执。"};
