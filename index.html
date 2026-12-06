@@ -430,6 +430,13 @@
             ? (d.metrics[k] * 100).toFixed(1) + "%"
             : d.metrics[k],
         );
+      const sealed=sec(root,"已封存研究");
+      row(sealed,"独立需求验证","64/64 格，采集 $0.74200781。主效应方法达到冻结判据；移除 Q68 后总命中排名反转。");
+      const validationLink=ui("a","逐种子费用、弃权及场景敏感性",sealed);
+      validationLink.href="https://github.com/mengyuan404/Agent-Efficiency/blob/a6c9a2f/results/joint_demand_independent_validation_v1/封存报告.md";
+      row(sealed,"执行端跨任务文档记忆","四个发现生成器各留出一次，八条轨迹收到零条建议。按约定关闭，新增模型费用 $0。");
+      const memoryLink=ui("a","记忆检索规则及逐折证据",sealed);
+      memoryLink.href="https://github.com/mengyuan404/Agent-Efficiency/blob/6ff4639/results/execution_doc_memory_v1/report.md";
       let phases = sec(root, "阶段与验收条件");
       titles.forEach((t, i) => {
         let e = ui("div", null, phases, "stage");
