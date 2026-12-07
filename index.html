@@ -277,6 +277,7 @@
       }
       row(live,"Codex 进程",health.planner);
       row(live,"后继任务进程",health.worker);
+      row(live,"公网快照", (problem ? "本次读取失败，上次来源 " : stale ? "来源已过期 " : "最近发布 ") + stamp(d.generated_at));
       if(d.research?.active_id) row(live,"当前任务 ID",d.research.active_id.slice(0,16));
       if(d.research?.active_id) row(live,"本轮已结算动作",d.research.active_completed_calls);
       if(d.research?.latest_id) row(live,"最近完成的任务",d.research.latest_id.slice(0,16)+" · "+stamp(d.research.latest_end));
@@ -437,6 +438,8 @@
       row(sealed,"执行端跨任务文档记忆","四个发现生成器各留出一次，八条轨迹收到零条建议。按约定关闭，新增模型费用 $0。");
       const memoryLink=ui("a","记忆检索规则及逐折证据",sealed);
       memoryLink.href="https://github.com/mengyuan404/Agent-Efficiency/blob/6ff4639/results/execution_doc_memory_v1/report.md";
+      row(sealed,"任务级恢复经验","6 个发现生成器、86 个已执行动作，规定的故障未触发。证据检查已关闭。");
+      ui("a","任务步骤、工具条件与恢复证据",sealed).href="https://github.com/mengyuan404/Agent-Efficiency/blob/9c7958734a2490d92d0322c86414f567fa416185/results/task_memory_recovery_evidence_v1/report.md";
       let phases = sec(root, "阶段与验收条件");
       titles.forEach((t, i) => {
         let e = ui("div", null, phases, "stage");
