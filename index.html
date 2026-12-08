@@ -279,9 +279,16 @@
         row(live,"第一阶段报告补全",phases[x.stage]+" · 来源 "+stamp(x.updated));
         row(live,"报告离线进程",x.live && !old(x.heartbeat) && !old(d.generated_at) ? "执行中 · "+stamp(x.heartbeat) : "无已核实的活跃进程");
       }
-      row(live,"Codex 进程",health.planner);
-      row(live,"后继任务进程",health.worker);
-      row(live,"公网快照", (problem ? "本次读取失败，上次来源 " : stale ? "来源已过期 " : "最近发布 ") + stamp(d.generated_at));
+      if(d.generator_order){
+        const result=d.generator_order;
+        row(live,"三种揭示顺序开发对照","已完成并关闭 · "+stamp(result.ended));
+        row(live,"B 严格减少违规的配对日程","相对 A "+result.wins_vs_original+"/5，相对 C "+result.wins_vs_control+"/5；晋级要求两项各达 3/5。");
+        ui("a","开发观察、冻结判据及复现命令",live).href="https://github.com/mengyuan404/Agent-Efficiency/blob/7f2d77c12fdd6a994a8edf7c2707ba98eb42ac3c/results/generator_order_v1/report.md";
+      }
+      row(live,"后台 Codex 调用",stale || problem ? "当前未知" : health.planner);
+      row(live,"后台开发进程",stale || problem ? "当前未知" : d.research?.developer_live ? (old(d.research.development_at) ? "心跳过期" : "执行中") : "当前未运行");
+      row(live,"科研任务进程",stale || problem ? "当前未知" : health.worker);
+      row(live,"公开状态发布", (problem ? "读取失败，上次来源 " : stale ? "快照已过期，最后来源 " : "已读到最新快照 · 来源 ") + stamp(d.generated_at));
       if(d.research?.active_id) row(live,"当前任务 ID",d.research.active_id.slice(0,16));
       if(d.research?.active_id) row(live,"本轮已结算动作",d.research.active_completed_calls);
       if(d.research?.latest_id) row(live,"最近完成的任务",d.research.latest_id.slice(0,16)+" · "+stamp(d.research.latest_end));
