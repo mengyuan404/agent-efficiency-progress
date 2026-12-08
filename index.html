@@ -130,7 +130,7 @@
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
     if(r.evidence_gap==="within_search_partial")return {...base,state:"blocked",level:"warn",headline:"冻结批次已停止，矩阵不完整",detail:"查看费用、传输回执与缺格。此批结束，保留未揭示单元。"};
-    if(r.evidence_gap==="review_transfer_complete")return {...base,state:"blocked",level:"warn",headline:"六场景离线比较已结束",detail:"查看固定候选的两项强基线结果。独立确认仍缺具备用途授权的未暴露场景和可支付的完整方案。"};
+    if(r.evidence_gap==="review_transfer_complete")return {...base,state:"blocked",level:"warn",headline:r.outcome==="not_supported"?"六场景开发比较未支持稳定强基线优势":"六场景离线比较已结束",detail:"查看固定候选的两项强基线结果。独立确认仍缺具备用途授权的未暴露场景和可支付的完整方案。"};
     if(r.evidence_gap==="strong_confirmation_unknown")return {...base,state:"blocked",level:"warn",headline:`强基线确认已封存 · 官方评分 ${r.n}/32`,detail:"首次 429 的费用待核。发送前停止控制已通过模拟提供方验证。本批继续封存，主终点不可判定。"};
     if(r.evidence_gap==="strong_confirmation_closed")return {...base,state:"blocked",level:"warn",headline:"32 格独立强基线确认已封存",detail:"可查阅本批回执、删失和固定预算比较。"};
     if(r.evidence_gap==="strong_comparison_required")return {...base,state:"blocked",level:"warn",headline:"独立需求验证仅支持主效应相对 Random",detail:"项目方法效果仍缺跨场景强基线与消融证据。"};
@@ -282,6 +282,10 @@
       }
       row(live,"一次需求复核 · 开发筛选","已结束 · 2026-12-08 09:00:52 UTC。50% 预算命中 13/15、违规 3/60，净改善集中在种子 44。独立确认尚缺条件。");
       ui("a","查看一次复核的全部对照与首次达标费用",live).href="https://github.com/mengyuan404/Agent-Efficiency/blob/8bc983955be310b846b244690f41294f5de5ca4c/results/single_review_v1/report.md";
+      if(d.research?.evidence_gap==="review_transfer_complete"){
+        row(live,"六场景固定候选复测",health.headline+" · 科研来源 "+stamp(d.research.task_at));
+        ui("a","查看五个日程、四个外部基线与实际任务回执",live).href="https://github.com/mengyuan404/Agent-Efficiency/blob/main/results/single_review_transfer_v1/report.md";
+      }
       if(d.generator_order){
         const result=d.generator_order;
         row(live,"三种揭示顺序开发对照","已完成并关闭 · "+stamp(result.ended));
