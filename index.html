@@ -283,6 +283,10 @@
       }
       row(live,"一次需求复核 · 开发筛选","已结束 · 2026-12-08 09:00:52 UTC。50% 预算命中 13/15、违规 3/60，净改善集中在种子 44。独立确认尚缺条件。");
       ui("a","查看一次复核的全部对照与首次达标费用",live).href="https://github.com/mengyuan404/Agent-Efficiency/blob/8bc983955be310b846b244690f41294f5de5ca4c/results/single_review_v1/report.md";
+      if(d.research?.latest_id==="502dd37f3b4e7e1964f2542d36e8e42639c173460d50693e0149ae460a3490a8"){
+        row(live,"前沿和需求判定边界选点","开发评估已关闭 · 50% 预算下命中 9/15、违规 5/60 · 来源 "+stamp(d.research.latest_end));
+        ui("a","查看双评估、后继规划和真实任务回执",live).href="https://github.com/mengyuan404/Agent-Efficiency/blob/main/results/decision_boundary_allocation_v1/report.md";
+      }
       if(d.research?.evidence_gap==="review_transfer_complete"){
         row(live,"六场景固定候选复测",health.headline+" · 科研来源 "+stamp(d.research.task_at));
         ui("a","查看五个日程、四个外部基线与实际任务回执",live).href="https://github.com/mengyuan404/Agent-Efficiency/blob/main/results/single_review_transfer_v1/report.md";
