@@ -523,6 +523,14 @@
           );
       } else ui("p", "V1 全部质量为零时，参考超体积为零，相对 HV regret 无定义。", methods);
       let proof = sec(root, "证据与心跳");
+      if (d.operations) {
+        const o = d.operations;
+        row(proof,"技术维护", (o.live && !old(o.heartbeat) && !old(d.generated_at) ? "运行中" : "无已核实的活跃进程") +
+          " · " + (o.maintenance_stage || "尚无任务") + " · " + stamp(o.at));
+        row(proof,"维护 Codex", (o.technical_codex_live && !old(o.technical_codex_at) && !old(d.generated_at) ? "正在调用" : "无已核实的调用") + " · " + stamp(o.technical_codex_at));
+        row(proof,"账户预检（最近一次）",(o.preflight || "暂无新记录") + " · " + stamp(o.preflight_at));
+        row(proof,"发布器", (old(d.generated_at) ? "状态过期" : o.publisher_state) + " · 最近快照 " + stamp(d.generated_at) + " · 自动恢复 " + (o.publisher_recovery || "未触发"));
+      }
       for (let x of d.recent_events) ui("div", milestones[x], proof);
       for (let [t, at, live] of [
         ["调度器", d.worker_heartbeat_at, d.worker_active],
