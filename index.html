@@ -106,7 +106,7 @@
 (function(root) {
   "use strict";
   const tasks={source:"核对官方实现",control:"普通智能体对照",contrast:"配对对照",matrix:"三维配置采集",search:"基线搜索比较",method:"方法与消融",diagnosis:"故障诊断",synthesis:"研究分析",validation:"独立验证",validation_search:"验证集比较",redesign:"研究设计",interaction:"交互分析"};
-  const blocks={codex_allowance:"等待核实服务账户已关闭积分自动充值，或等待套餐内普通额度恢复",proposal_closed:"有界规划已停止，核对规划回执中的证据缺口或准入原因",proposal_archive:"等待前序任务的归档回执与产物哈希一致",proposal_retry:"规划调用失败，等待有限退避",archive_pending:"等待前序结果归档，核对归档服务回执",budget:"预算不足",billing:"计费待核",planner_failure:"Codex 规划失败",execution_failure:"任务执行失败",evidence_required:"已登记试验耗尽，尚缺支持下一检验的证据",direction_decision:"等待研究路线决策",resource:"资源不可用",credential:"凭据不可用"};
+  const blocks={adapter_dependency:"等待已登记的适配器实现、软件验证和独立准入",codex_allowance:"等待核实服务账户已关闭积分自动充值，或等待套餐内普通额度恢复",proposal_closed:"有界规划已停止，核对规划回执中的证据缺口或准入原因",proposal_archive:"等待前序任务的归档回执与产物哈希一致",proposal_retry:"规划调用失败，等待有限退避",archive_pending:"等待前序结果归档，核对归档服务回执",budget:"预算不足",billing:"计费待核",planner_failure:"Codex 规划失败",execution_failure:"任务执行失败",evidence_required:"已登记试验耗尽，尚缺支持下一检验的证据",direction_decision:"等待研究路线决策",resource:"资源不可用",credential:"凭据不可用"};
   function age(value,now){const t=Date.parse(value);return Number.isFinite(t)?Math.max(0,(now-t)/1000):null;}
   function fresh(value,now){const t=Date.parse(value);return Number.isFinite(t)&&t<=now+60000&&now-t<=300000;}
   function describe(d,now=Date.now()){
@@ -143,7 +143,7 @@
     if(r.evidence_gap==="matched_readout_reviewed")return {...base,state:"blocked",level:"warn",headline:"场景配对推荐的开发评估已结束",detail:"查阅两项评估和四个强基线的复核判定。"};
     if(r.evidence_gap==="scored_progress_reviewed")return {...base,state:"blocked",level:"warn",headline:"已完成子检查信号发现与复核",detail:"发现与复核均使用已归档开发数据。查看复核回执和后续准入条件。"};
     if(r.evidence_gap==="warm_route_decided")return {...base,state:"blocked",level:"warn",headline:"后继规划已结束，等待新的开发证据",detail:"复用封存日程核验了预热后选择整条策略的费用下界。未派发新实验。"};
-    if(r.evidence_gap==="bounded_route_closed")return {...base,state:"blocked",level:"warn",headline:"有界研发规划已结束",detail:"查看本轮准入、两项冻结终点和后续条件。当前没有另行登记的可执行任务。"};
+    if(r.evidence_gap==="bounded_route_closed")return {...base,state:"blocked",level:"warn",headline:"本轮开发比较已关闭",detail:"单实例服务将核对归档与规划事件。真实调用和准入结果见方向规划回执。"};
     if(r.evidence_gap==="review_transfer_complete")return {...base,state:"blocked",level:"warn",headline:r.outcome==="not_supported"?"六场景开发比较未支持稳定强基线优势":"六场景离线比较已结束",detail:"查看固定候选的两项强基线结果。独立确认仍缺具备用途授权的未暴露场景和可支付的完整方案。"};
     if(r.evidence_gap==="strong_confirmation_unknown")return {...base,state:"blocked",level:"warn",headline:`强基线确认已封存 · 官方评分 ${r.n}/32`,detail:"首次 429 的费用待核。发送前停止控制已通过模拟提供方验证。本批继续封存，主终点不可判定。"};
     if(r.evidence_gap==="strong_confirmation_closed")return {...base,state:"blocked",level:"warn",headline:"32 格独立强基线确认已封存",detail:"可查阅本批回执、删失和固定预算比较。"};
