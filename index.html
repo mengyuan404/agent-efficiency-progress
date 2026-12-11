@@ -523,6 +523,14 @@
           );
       } else ui("p", "V1 全部质量为零时，参考超体积为零，相对 HV regret 无定义。", methods);
       let proof = sec(root, "证据与心跳");
+      if (d.route_planning) {
+        const p = d.route_planning;
+        const labels = {registered:"已登记",preflight:"已进入派发预检",backoff:"技术退避",admitted:"后继已准入",
+          no_candidate:"已判读，缺少可准入方向",chain_limit:"达到链长上限",archive_wait:"等待归档",technical_stop:"技术停止",
+          account_confirmation:"等待账户持有人核实 Automatic reload 为 Off",ordinary_allowance:"等待普通套餐额度核验",codex_running:"Codex 正在分析方向"};
+        row(proof,"前序科研路线", "已关闭 · " + p.source.slice(0,12));
+        row(proof,"高层方向规划", (old(d.generated_at) ? "快照已过期 · " : "") + labels[p.stage] + " · " + p.id.slice(0,12) + " · " + stamp(p.source_at));
+      }
       if (d.operations) {
         const o = d.operations;
         row(proof,"技术维护", (o.live && !old(o.heartbeat) && !old(d.generated_at) ? "运行中" : "无已核实的活跃进程") +
