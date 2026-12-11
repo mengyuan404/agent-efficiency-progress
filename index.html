@@ -130,7 +130,7 @@
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
     if(r.blocker==="proposal_closed"){
-      const reason={"planner_no_evidence": "规划已读回，当前证据不足以登记后继", "prefix_inquiry_closed":"已归档路径未达到可改变选点的机会数门槛，等待新的前缀证据", "planner_output_format":"规划回复格式错误，保留调用记录；等待已审核的契约修订", "proposal_rejected": "提案未通过确定性准入，核对私有回执中的具体条件", "successor_chain_limit": "同一来源的接续次数已用完，需要新证据", "planner_missing_reply": "调用已开始但未留下完整响应，核对原调用", "successor_attempt_limit": "该前序结果的有限尝试已用完，核对失败回执"};
+      const reason={"deferred_ablation":"独立准入已拒绝本次开发：该方案属于暂缓的消融","planner_no_evidence": "规划已读回，当前证据不足以登记后继", "prefix_inquiry_closed":"已归档路径未达到可改变选点的机会数门槛，等待新的前缀证据", "planner_output_format":"规划回复格式错误，保留调用记录；等待已审核的契约修订", "proposal_rejected": "提案未通过确定性准入，核对私有回执中的具体条件", "successor_chain_limit": "同一来源的接续次数已用完，需要新证据", "planner_missing_reply": "调用已开始但未留下完整响应，核对原调用", "successor_attempt_limit": "该前序结果的有限尝试已用完，核对失败回执"};
       return {...base,state:"blocked",level:"warn",headline:reason[r.evidence_gap]||blocks.proposal_closed,detail:"规划和任务心跳分开记录。查看前序产物对应的接续回执。"};
     }
     if(r.evidence_gap==="within_search_partial")return {...base,state:"blocked",level:"warn",headline:"冻结批次已停止，矩阵不完整",detail:"查看费用、传输回执与缺格。此批结束，保留未揭示单元。"};
