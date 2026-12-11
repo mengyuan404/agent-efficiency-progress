@@ -526,7 +526,7 @@
       let proof = sec(root, "证据与心跳");
       if (d.route_planning) {
         const p = d.route_planning;
-        const labels = {registered:"已登记",preflight:"已进入派发预检",backoff:"技术退避",admitted:"后继已准入",
+        const labels = {registered:"已登记",preflight:"已进入派发预检",backoff:"技术退避",admitted:"后继已准入",adapter_declined:"依赖任务已完成，开发比较未获准",
           no_candidate:"已判读，缺少可准入方向",chain_limit:"达到链长上限",archive_wait:"等待归档",technical_stop:"技术停止",
           account_confirmation:"等待账户持有人核实 Automatic reload 为 Off",ordinary_allowance:"等待普通套餐额度核验",codex_running:"Codex 正在分析方向"};
         row(proof,"前序科研路线", "已关闭 · " + p.source.slice(0,12));
