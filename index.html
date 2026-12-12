@@ -129,6 +129,7 @@
     if(w)return {...base,state:"active",level:"good",live:true,headline:"研究任务正在执行 · "+task,detail:"任务执行心跳有效。最近一次 Codex 调用的时间和结果见规划记录。"};
     if(r.phase==="backoff" && r.retry_at)return {...base,state:"idle",level:"warn",headline:"等待有限重试的退避时间",detail:"下次允许尝试 "+r.retry_at+" · 已记录尝试 "+r.attempts+"/"+r.limit};
     if(r.accepted)return {...base,state:"complete",level:"good",headline:"研究目标已验收，后台任务已结束",detail:"停止原因：验收完成。"};
+    if(r.blocker==="execution_failure" && r.last_call?.outcome==="failed" && r.last_call?.task==="cae1f293d884275dcc2561b58bf8a9d294845277db1bfd4e47604516081ecde5")return {...base,state:"blocked",level:"warn",headline:"跨配置选点审查超时，实验未启动",detail:"未取得可核验裁决。保留单次调用记录，等待绑定原请求的裁决或关联复审许可。"};
     if(r.evidence_gap==="prefix_screen_closed")return {...base,state:"idle",level:"warn",headline:"W1–W4 开发比较已结束，候选已关闭",detail:"预测、评分和独立复核均已归档。候选未通过冻结的联合门槛。"};
     if(r.evidence_gap==="prefix_screen_qualified")return {...base,state:"idle",level:"warn",headline:"W1–W4 开发筛选通过",detail:"独立确认仍须专用、未暴露且获准的数据和可完成的预算。"};
     if(r.evidence_gap==="prefix_screen_incomplete")return {...base,state:"idle",level:"warn",headline:"W1–W4 比较未能作出判定",detail:"保留实际评分和缺口。"};
