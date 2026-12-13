@@ -133,6 +133,7 @@
     if(r.evidence_gap==="prefix_screen_closed")return {...base,state:"idle",level:"warn",headline:"W1–W4 开发比较已结束，候选已关闭",detail:"预测、评分和独立复核均已归档。候选未通过冻结的联合门槛。"};
     if(r.evidence_gap==="prefix_screen_qualified")return {...base,state:"idle",level:"warn",headline:"W1–W4 开发筛选通过",detail:"独立确认仍须专用、未暴露且获准的数据和可完成的预算。"};
     if(r.evidence_gap==="prefix_screen_incomplete")return {...base,state:"idle",level:"warn",headline:"W1–W4 比较未能作出判定",detail:"保留实际评分和缺口。"};
+    if(r.evidence_gap==="joint32_review_cycle_closed")return {...base,state:"blocked",level:"warn",headline:"独立审查 3/3 已封存，W1–W4 未执行",detail:"最后一条拒绝涉及文件改名后目录未同步。修复经合成崩溃测试验证；尚无新的独立批准。"};
     if(r.evidence_gap==="joint32_no_admission")return {...base,state:"blocked",level:"warn",headline:"32 格周期已关闭，三项方法均未取得 W 评分",detail:"三次独立部署审查拒绝，已保存回执与技术修复。继续 W 比较需要针对修订构建的新准入。"};
     if(r.evidence_gap==="callback_review_needed")return {...base,state:"blocked",level:"warn",headline:"揭示接口已通过软件核验，W 评分尚未启动",detail:"原独立审查拒绝已归档。修订构建等待独立准入。"};
     if(r.evidence_gap==="proposal_rejected" && r.latest_reason==="joint32_common_v1")return {...base,state:"blocked",level:"warn",headline:"共同执行器审查拒绝，W1–W4 未启动",detail:"旧预测与评分入口已用合成源表复现并修复。当前许可已消费；修订构建需要独立准入。"};
