@@ -136,7 +136,7 @@
     if(r.evidence_gap==="joint32_review_cycle_closed")return {...base,state:"blocked",level:"warn",headline:"独立审查 3/3 已封存，W1–W4 未执行",detail:"最后一条拒绝涉及文件改名后目录未同步。修复经合成崩溃测试验证；尚无新的独立批准。"};
     if(r.evidence_gap==="joint32_no_admission")return {...base,state:"blocked",level:"warn",headline:"32 格周期已关闭，三项方法均未取得 W 评分",detail:"三次独立部署审查拒绝，已保存回执与技术修复。继续 W 比较需要针对修订构建的新准入。"};
     if(r.evidence_gap==="callback_review_needed")return {...base,state:"blocked",level:"warn",headline:"揭示接口已通过软件核验，W 评分尚未启动",detail:"原独立审查拒绝已归档。修订构建等待独立准入。"};
-    if(r.evidence_gap==="proposal_rejected" && r.latest_reason==="joint32_common_v1")return {...base,state:"blocked",level:"warn",headline:"共同执行器审查拒绝，W1–W4 未启动",detail:"旧预测与评分入口已用合成源表复现并修复。当前许可已消费；修订构建需要独立准入。"};
+    if(r.evidence_gap==="proposal_rejected" && r.latest_reason==="joint32_common_v1")return {...base,state:"blocked",level:"warn",headline:"共同执行器审查拒绝，W1–W4 未启动",detail:"独立拒绝回执已归档，本次许可已消费。预测与评分均未派发，具体阻断项见该任务回执。"};
     if(r.evidence_gap==="proposal_rejected" && ["cross_arm_deletion_review","joint32_peer_panel","joint32_witness_coverage","prefix_bound_execution","prefix_v13_keyerror_arbitration"].includes(r.latest_reason))return {...base,state:"blocked",level:"warn",headline:"部署审查拒绝，W1–W4 尚未启动",detail:"查看独立部署回执。旧许可保持已消费。"};
     if(r.evidence_gap==="proposal_rejected" && r.latest_reason==="prefix_final_arbitration")return {...base,state:"blocked",level:"warn",headline:"终局仲裁维持部署拒绝",detail:"EPS 与购买记录隔离已获认可。已归档仲裁回执绑定的适配器诊断。W1–W4 比较执行 0 次，本次许可已结束。"};
     if(r.evidence_gap==="proposal_rejected" && r.latest_reason==="prefix_isolated_review")return {...base,state:"blocked",level:"warn",headline:"独立复审因费用并列口径拒绝部署",detail:"12月12日规则裁决已归档：实现符合冻结 EPS。部署仍缺独立批准，原拒绝保留；W1–W4 比较尚未启动。"};
