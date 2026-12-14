@@ -117,6 +117,17 @@
       plannerAge:age(r.planning_at,now),taskAge:age(r.task_at,now),lastCall:call,
       taskName:task,planner:"当前未调用",worker:"当前未运行",live:false};
     if(!d||!fresh(d.generated_at,now))return {...base,state:"stale",level:"danger",headline:"状态数据已失联，不能确认后台是否运行",detail:"服务器摘要超过5分钟未更新或时间无效；网页仍可访问不代表后台在运行。"};
+    if(d.prospective_panel){
+      const panel=d.prospective_panel;
+      const phases={tariff_check:"核验模型费率",collecting:"官方轨迹采集",cell_archived:"单元已归档",predict_seal_score_verify:"预测封存和独立评分",
+        limited_support:"本面板有限支持",not_supported:"本面板未获支持",no_comparable_opportunity:"缺少可比较机会",
+        incomplete_budget_or_billing_stop:"预算或未核实计费停发",technical_stop:"技术中断"};
+      if(panel.live) return {...base,state:fresh(panel.source_at,now)?"running":"stale",level:fresh(panel.source_at,now)?"ok":"danger",
+        headline:phases[panel.state],detail:"新面板已完成 "+panel.scored+"/64 格；任务 PID "+panel.pid+"。",live:fresh(panel.source_at,now),
+        worker:fresh(panel.source_at,now)?"执行中":"心跳过期",taskAt:panel.source_at};
+      if(!r.task_live && !r.planning_live && !r.developer_live) return {...base,state:"waiting",level:"warn",headline:phases[panel.state],
+        detail:"新面板最后记录 "+panel.scored+"/64 格；当前没有该任务的有效运行心跳。",taskAt:panel.source_at};
+    }
     const p=!!r.planning_live&&fresh(r.planning_at,now);
     const w=!!r.task_live&&fresh(r.task_at,now);
     base.planner=p?"正在调用 Codex":w?"等待当前任务结果（未调用）":"当前未调用";
@@ -325,6 +336,11 @@
         row(live,"六场景固定候选复测",health.headline+" · 科研来源 "+stamp(d.research.task_at));
         ui("a","查看五个日程、四个外部基线与实际任务回执",live).href="https://github.com/mengyuan404/Agent-Efficiency/blob/main/results/single_review_transfer_v1/report.md";
       }
+      if(d.prospective_panel){
+        row(live,"前瞻性检验",d.prospective_panel.task);
+        row(live,"任务来源时间",stamp(d.prospective_panel.source_at));
+        row(live,"官方评分",d.prospective_panel.scored+"/64");
+      }
       if(d.generator_order){
         const result=d.generator_order;
         row(live,"三种揭示顺序开发对照","已完成并关闭 · "+stamp(result.ended));
@@ -454,7 +470,7 @@
       if (d.current_unit) row(c, "单元标识", d.current_unit);
       for (let [k, t] of Object.entries({
         authorized_usd: "授权上限",
-        confirmed_or_estimated_usd: "按用量估计",
+        confirmed_or_estimated_usd: "按逐请求回执及用量估计（含已核验缓存折价）",
         unknown_billing_usd: "历史未知计费预留",
         pending_usd: "待结算请求预留",
         available_usd: "可用余额",
