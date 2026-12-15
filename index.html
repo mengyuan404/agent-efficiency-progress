@@ -117,6 +117,12 @@
       plannerAge:age(r.planning_at,now),taskAge:age(r.task_at,now),lastCall:call,
       taskName:task,planner:"当前未调用",worker:"当前未运行",live:false};
     if(!d||!fresh(d.generated_at,now))return {...base,state:"stale",level:"danger",headline:"状态数据已失联，不能确认后台是否运行",detail:"服务器摘要超过5分钟未更新或时间无效；网页仍可访问不代表后台在运行。"};
+    const menu=d.transfer_menu;
+    if(menu && (menu.service_live || (!r.task_live && !r.planning_live && !r.developer_live && (!d.prospective_panel || menu.source_at>=d.prospective_panel.source_at)))){
+      const running=menu.service_live && fresh(menu.source_at,now);
+      const headline=menu.result==="not_supported"?"扩大购买提名范围 · 开发筛选未通过":menu.result==="development_only_advance"?"扩大购买提名范围 · 开发筛选通过":menu.stage==="failed"?"离线开发任务中断":menu.review_live?"独立准入审查中":"离线开发比较";
+      return {...base,state:running?"running":"waiting",level:running?"ok":"warn",headline,detail:menu.task+" · 服务 PID "+menu.service_pid,live:running,worker:running?"任务执行中":"本项已停止",planner:menu.review_live?"独立审查调用中":"当前未调用",taskAt:menu.source_at};
+    }
     if(d.prospective_panel){
       const panel=d.prospective_panel;
       const phases={validating:"核验恢复依据",waiting_retry_after:"等待退避结束",forecast_seal_score_verify:"预测封存与独立重算",resource_or_transport_stop:"请求已暂停，费用预留保留",tariff_check:"核验模型费率",collecting:"官方轨迹采集",cell_archived:"单元已归档",predict_seal_score_verify:"预测封存和独立评分",
@@ -340,6 +346,12 @@
         row(live,"前瞻性检验",d.prospective_panel.task);
         row(live,"任务来源时间",stamp(d.prospective_panel.source_at));
         row(live,"官方评分",d.prospective_panel.scored+"/64");
+      }
+      if(d.transfer_menu){
+        row(live,"离线购买比较",d.transfer_menu.task);
+        row(live,"任务来源时间",stamp(d.transfer_menu.source_at));
+        row(live,"独立审查 Codex",d.transfer_menu.review_live?"调用中":"当前未调用");
+        row(live,"购买比较结果",d.transfer_menu.result||d.transfer_menu.stage);
       }
       if(d.generator_order){
         const result=d.generator_order;
