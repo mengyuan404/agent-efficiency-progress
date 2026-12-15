@@ -119,7 +119,7 @@
     if(!d||!fresh(d.generated_at,now))return {...base,state:"stale",level:"danger",headline:"状态数据已失联，不能确认后台是否运行",detail:"服务器摘要超过5分钟未更新或时间无效；网页仍可访问不代表后台在运行。"};
     if(d.prospective_panel){
       const panel=d.prospective_panel;
-      const phases={tariff_check:"核验模型费率",collecting:"官方轨迹采集",cell_archived:"单元已归档",predict_seal_score_verify:"预测封存和独立评分",
+      const phases={validating:"核验恢复依据",waiting_retry_after:"等待退避结束",forecast_seal_score_verify:"预测封存与独立重算",resource_or_transport_stop:"请求已暂停，费用预留保留",tariff_check:"核验模型费率",collecting:"官方轨迹采集",cell_archived:"单元已归档",predict_seal_score_verify:"预测封存和独立评分",
         limited_support:"本面板有限支持",not_supported:"本面板未获支持",no_comparable_opportunity:"缺少可比较机会",
         incomplete_budget_or_billing_stop:"预算或未核实计费停发",technical_stop:"技术中断"};
       if(panel.live) return {...base,state:fresh(panel.source_at,now)?"running":"stale",level:fresh(panel.source_at,now)?"ok":"danger",
