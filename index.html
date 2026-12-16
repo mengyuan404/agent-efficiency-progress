@@ -121,7 +121,7 @@
     if(menu && (menu.service_live || (!r.task_live && !r.planning_live && !r.developer_live && (!d.prospective_panel || menu.source_at>=d.prospective_panel.source_at)))){
       const running=menu.service_live && fresh(menu.source_at,now);
       const headline=menu.result==="not_supported"?"扩大购买提名范围 · 开发筛选未通过":menu.result==="development_only_advance"?"扩大购买提名范围 · 开发筛选通过":menu.stage==="failed"?"离线开发任务中断":menu.review_live?"独立准入审查中":"离线开发比较";
-      return {...base,state:running?"running":"waiting",level:running?"ok":"warn",headline,detail:menu.task+" · 服务 PID "+menu.service_pid,live:running,worker:running?"任务执行中":"本项已停止",planner:menu.review_live?"独立审查调用中":"当前未调用",taskAt:menu.source_at};
+      return {...base,state:running?"running":"waiting",level:running?"ok":"warn",headline,detail:menu.task+" · 服务 PID "+menu.service_pid,live:running,worker:menu.execution_live?"离线比较 PID "+menu.execution_pid:running?"等待准入或归档":"当前无实验进程",planner:menu.review_live?"独立审查 PID "+menu.review_pid:"当前未调用",taskAt:menu.source_at};
     }
     if(d.prospective_panel){
       const panel=d.prospective_panel;
