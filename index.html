@@ -120,6 +120,12 @@
     const menu=d.transfer_menu;
     const scale=d.transfer_scale;
     const joint=d.joint_member;
+    const build=d.review_client_build;
+    if(build?.live && fresh(build.at,now) && !joint?.live && !r.task_live && !r.planning_live && !r.developer_live){
+      return {...base,state:"waiting",level:"warn",headline:"等待独立准入 · 正在构建审查客户端",
+        detail:"工程任务 "+build.task+" · PID "+build.pid,taskAt:build.at,
+        planner:"当前未调用",worker:"当前无实验进程"};
+    }
     if(joint && (joint.live || (!r.task_live && !r.planning_live && !r.developer_live &&
         (!menu || joint.at>=menu.source_at) && (!scale || joint.at>=scale.ended)))){
       const live=joint.live && fresh(joint.at,now);
