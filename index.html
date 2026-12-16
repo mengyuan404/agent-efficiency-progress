@@ -118,6 +118,13 @@
       taskName:task,planner:"当前未调用",worker:"当前未运行",live:false};
     if(!d||!fresh(d.generated_at,now))return {...base,state:"stale",level:"danger",headline:"状态数据已失联，不能确认后台是否运行",detail:"服务器摘要超过5分钟未更新或时间无效；网页仍可访问不代表后台在运行。"};
     const menu=d.transfer_menu;
+    const scale=d.transfer_scale;
+    if(scale && !r.task_live && !r.planning_live && !r.developer_live && !menu?.service_live &&
+       (!menu || scale.ended>=menu.source_at) && (!d.prospective_panel || scale.ended>=d.prospective_panel.source_at)){
+      return {...base,state:"waiting",level:"warn",headline:"调整尺度已核验，本阶段暂停",
+        detail:"W、N、D 的最小尺度分别为 "+scale.radii.join("、")+"。来源面板出现组合反例，未登记新采样器。",
+        taskAt:scale.ended,worker:"当前无实验进程"};
+    }
     if(menu && (menu.service_live || (!r.task_live && !r.planning_live && !r.developer_live && (!d.prospective_panel || menu.source_at>=d.prospective_panel.source_at)))){
       const running=menu.service_live && fresh(menu.source_at,now);
       const headline=menu.result==="not_supported"?"扩大购买提名范围 · 开发筛选未通过":menu.result==="development_only_advance"?"扩大购买提名范围 · 开发筛选通过":menu.stage==="failed"?"离线开发任务中断":menu.review_live?"独立准入审查中":"离线开发比较";
