@@ -119,6 +119,15 @@
     if(!d||!fresh(d.generated_at,now))return {...base,state:"stale",level:"danger",headline:"状态数据已失联，不能确认后台是否运行",detail:"服务器摘要超过5分钟未更新或时间无效；网页仍可访问不代表后台在运行。"};
     const menu=d.transfer_menu;
     const scale=d.transfer_scale;
+    const joint=d.joint_member;
+    if(joint && (joint.live || (!r.task_live && !r.planning_live && !r.developer_live &&
+        (!menu || joint.at>=menu.source_at) && (!scale || joint.at>=scale.ended)))){
+      const live=joint.live && fresh(joint.at,now);
+      const title=joint.decision==="not_supported"?"开发筛选未通过":joint.decision==="development_only_advance"?"开发筛选通过":joint.stage==="stopped"?"技术停止":joint.review_live?"独立审查中":joint.worker_live?"比较执行中":"准入或归档";
+      return {...base,state:live?"running":"waiting",level:live?"ok":"warn",headline:"联合购买与前沿成员预测 · "+title,
+        detail:joint.task+" · 服务 PID "+joint.pid,live,taskAt:joint.at,planner:live&&joint.review_live?"独立审查 PID "+joint.review_pid:"当前未调用",
+        worker:live&&joint.worker_live?"离线比较 PID "+joint.worker_pid:"当前无实验进程"};
+    }
     if(scale && !r.task_live && !r.planning_live && !r.developer_live && !menu?.service_live &&
        (!menu || scale.ended>=menu.source_at) && (!d.prospective_panel || scale.ended>=d.prospective_panel.source_at)){
       return {...base,state:"waiting",level:"warn",headline:"调整尺度已核验，本阶段暂停",
