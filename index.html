@@ -127,6 +127,13 @@
         detail:"工程任务 "+build.task+" · PID "+build.pid,taskAt:build.at,
         planner:"当前未调用",worker:"当前无实验进程"};
     }
+    const screen=d.action_screen;
+    if(screen && !joint?.live && !r.task_live && !r.planning_live && !r.developer_live && !menu?.service_live &&
+       (!joint || screen.ended>=joint.at) && (!menu || screen.ended>=menu.source_at) && (!scale || screen.ended>=scale.ended)){
+      return {...base,state:"waiting",level:"warn",headline:"购买前信号核验完成 · 来源证据不足",
+        detail:screen.task+" · 0/4 划分支持进入购买比较 · 核验 PID "+screen.checked_by,
+        taskAt:screen.ended,worker:"未启动新候选，阶段已暂停"};
+    }
     if(joint && (joint.live || (!r.task_live && !r.planning_live && !r.developer_live &&
         (!menu || joint.at>=menu.source_at) && (!scale || joint.at>=scale.ended)))){
       const live=joint.live && fresh(joint.at,now);
