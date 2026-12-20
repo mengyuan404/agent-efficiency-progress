@@ -131,7 +131,7 @@
         (!menu || joint.at>=menu.source_at) && (!scale || joint.at>=scale.ended)))){
       const live=joint.live && fresh(joint.at,now);
       const title=joint.decision==="not_supported"?"开发筛选未通过":joint.decision==="development_only_advance"?"开发筛选通过":joint.stage==="stopped"?"技术停止":joint.review_live?"独立审查中":joint.worker_live?"比较执行中":"准入或归档";
-      return {...base,state:live?"running":"waiting",level:live?"ok":"warn",headline:(joint.task.startsWith("panel_risk_transport")?"整面板留出的终端风险迁移":joint.task.startsWith("target_front_reference")?"目标侧前沿参照":"联合购买与前沿成员预测")+" · "+title,
+      return {...base,state:live?"running":"waiting",level:live?"ok":"warn",headline:(joint.task.startsWith("selected_action")?"被选动作的跨面板校准":joint.task.startsWith("panel_risk_transport")?"整面板留出的终端风险迁移":joint.task.startsWith("target_front_reference")?"目标侧前沿参照":"联合购买与前沿成员预测")+" · "+title,
         detail:joint.task+" · 服务 PID "+joint.pid,live,taskAt:joint.at,planner:live&&joint.review_live?"独立审查 PID "+joint.review_pid:"当前未调用",
         worker:live&&joint.worker_live?"离线比较 PID "+joint.worker_pid:"当前无实验进程"};
     }
